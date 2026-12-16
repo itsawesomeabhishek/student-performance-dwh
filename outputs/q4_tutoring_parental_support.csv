@@ -1,0 +1,41 @@
+home_dept_name,tutoring,parental_support,support_level,students,avg_gpa,pct_gpa_2_plus,pct_grade_ab
+Business & Economics,No,None,0,36,1.682,41.67,2.78
+Business & Economics,No,Low,1,71,1.585,36.62,7.04
+Business & Economics,No,Moderate,2,128,1.789,39.84,12.5
+Business & Economics,No,High,3,147,1.893,41.5,14.97
+Business & Economics,No,Very High,4,27,2.217,55.56,22.22
+Business & Economics,Yes,None,0,12,2.101,66.67,8.33
+Business & Economics,Yes,Low,1,38,1.884,44.74,10.53
+Business & Economics,Yes,Moderate,2,59,2.21,57.63,22.03
+Business & Economics,Yes,High,3,35,2.35,68.57,22.86
+Business & Economics,Yes,Very High,4,18,2.392,55.56,27.78
+Computer Science,No,None,0,46,1.512,34.78,4.35
+Computer Science,No,Low,1,111,1.694,42.34,9.01
+Computer Science,No,Moderate,2,154,1.748,43.51,9.74
+Computer Science,No,High,3,142,1.937,51.41,15.49
+Computer Science,No,Very High,4,58,2.107,56.9,18.97
+Computer Science,Yes,None,0,23,1.708,39.13,17.39
+Computer Science,Yes,Low,1,41,2.04,53.66,14.63
+Computer Science,Yes,Moderate,2,63,2.147,53.97,26.98
+Computer Science,Yes,High,3,68,2.281,60.29,27.94
+Computer Science,Yes,Very High,4,23,2.369,56.52,26.09
+Life Sciences,No,None,0,30,1.723,43.33,13.33
+Life Sciences,No,Low,1,67,1.669,34.33,14.93
+Life Sciences,No,Moderate,2,109,1.676,36.7,10.09
+Life Sciences,No,High,3,84,1.941,47.62,14.29
+Life Sciences,No,Very High,4,46,2.201,58.7,13.04
+Life Sciences,Yes,None,0,10,1.485,40.0,0.0
+Life Sciences,Yes,Low,1,31,1.985,48.39,29.03
+Life Sciences,Yes,Moderate,2,52,1.958,46.15,15.38
+Life Sciences,Yes,High,3,44,2.209,50.0,31.82
+Life Sciences,Yes,Very High,4,14,2.279,57.14,21.43
+Mathematics & Statistics,No,None,0,39,1.116,20.51,0.0
+Mathematics & Statistics,No,Low,1,89,1.733,47.19,4.49
+Mathematics & Statistics,No,Moderate,2,123,1.897,46.34,17.07
+Mathematics & Statistics,No,High,3,118,2.072,55.08,21.19
+Mathematics & Statistics,No,Very High,4,46,1.938,50.0,26.09
+Mathematics & Statistics,Yes,None,0,16,1.366,18.75,6.25
+Mathematics & Statistics,Yes,Low,1,41,1.833,34.15,12.2
+Mathematics & Statistics,Yes,Moderate,2,52,2.168,57.69,23.08
+Mathematics & Statistics,Yes,High,3,59,2.17,52.54,28.81
+Mathematics & Statistics,Yes,Very High,4,22,2.489,59.09,40.91
