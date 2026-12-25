@@ -6,7 +6,9 @@
 }
 
 /* Streamlit frame */
-[data-testid="stHeader"] { background: none; pointer-events: none; }
+/* Streamlit's own bar lies over our menu, so only its buttons may catch clicks; they are hidden where they would cover ours */
+[data-testid="stHeader"] { background: none; } [data-testid="stHeader"], [data-testid="stHeader"] * { pointer-events: none; }
+@media (max-width: 1360px) { [data-testid="stToolbarActions"] { display: none !important; } }
 [data-testid="stHeader"] button { pointer-events: auto; }
 [data-testid="stMainBlockContainer"] { max-width: none; padding: 0; overflow-x: clip; }
 [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: 0; }
@@ -321,7 +323,7 @@ footer { position: relative; margin-top: clamp(90px, 11vw, 150px); overflow: hid
 
 /* the tour */
 #tour-spot { position: fixed; z-index: 99990; pointer-events: none; border: 5px solid var(--honey); border-radius: 30px; box-shadow: 0 0 0 200vmax rgb(22 19 15 / .5); opacity: 0; transition: opacity .25s; }
-.st-key-tour { position: fixed !important; z-index: 99999; right: 22px; bottom: 22px; width: min(400px, 100vw - 32px) !important; background: #fff; border: 4px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); padding: 16px 20px 18px; gap: 12px !important; }
+.st-key-tour { position: fixed !important; z-index: 99999; right: 22px; bottom: 62px; /* above the badges of Streamlit Cloud */ width: min(400px, 100vw - 32px) !important; background: #fff; border: 4px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); padding: 16px 20px 18px; gap: 12px !important; }
 .st-key-tour > div:has(script) { display: none; }
 .guide { position: absolute; left: 18px; bottom: calc(100% + 13px); width: 224px; pointer-events: none; } .guide .bee { width: 100%; }
 .st-key-tour:has([data-target=".st-key-clue"]) { right: auto; left: 22px; }
@@ -341,7 +343,7 @@ body:has(.tour[data-target=""]) .scene { visibility: hidden; } /* one Bizzy at a
   .banner { grid-template-columns: 1fr; padding: 0 22px; } .banner > div { padding-bottom: 0; } .banner img { height: 190px; margin: 0 auto; }
   [class*="st-key-card-"] { padding: 20px 14px; border-radius: 22px; } .stats, .stats.three { grid-template-columns: 1fr 1fr; } .versus, .files, .words, .checks, .star { grid-template-columns: 1fr; padding-inline: 18px; } .files, .words, .checks, .star { padding-inline: 0; }
   .star { row-gap: 40px; } .star::before { left: 50%; width: 0; height: 40px; top: auto; border-top: 0; border-left: 5px dashed var(--ink); display: none; } .person { flex-direction: column-reverse; align-items: center; padding-inline: 20px; } .person div { padding-bottom: 0; } .person img { height: 150px; }
-  [data-testid="stHtml"] .tiles :is(a, button) { min-height: 190px; padding: 16px; } .st-key-tour { right: 16px; bottom: 16px; padding: 12px 16px 14px; }
+  [data-testid="stHtml"] .tiles :is(a, button) { min-height: 190px; padding: 16px; } .st-key-tour { right: 16px; bottom: 62px; padding: 12px 16px 14px; }
   .people-rows .row { grid-template-columns: repeat(10, 1fr); } .race { --label: 96px; --lane: calc(100% - var(--label) - 118px); } .race li > div::before { width: calc((100% - 118px) * var(--v) / 100); } .race b { font-size: .92rem; line-height: 1.15; padding-right: 6px; } .race strong { font-size: 1.05rem; } .race img { height: 48px; }
   .honeycomb { grid-template-columns: 40px repeat(var(--columns), 1fr); gap: 5px 6px; } .honeycomb .empty { font-size: .7rem; } .columns { gap: 1px; height: 200px; } .columns i { border-width: 1px; border-radius: 3px 3px 0 0; }
   .jars { grid-template-columns: repeat(5, 1fr); gap: 20px 8px; } .jars i { height: 104px; border-width: 3px; border-radius: 12px 12px 16px 16px; } .jars i::before { border-width: 3px; height: 9px; top: -12px; } .jars b { font-size: 1rem; } .jars span { font-size: .84rem; } .flag-groups { grid-template-columns: 1fr; } .guide { width: 168px; }
