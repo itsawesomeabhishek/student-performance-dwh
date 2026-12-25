@@ -1,5 +1,7 @@
 # Student Performance Data Warehouse
 
+**Live dashboard:** https://abhishek-student-performance-dwh.streamlit.app
+
 **Who passes, and why do others leave?** This project loads real, anonymous records of 28,785 Open University students into an **Apache Hive** data warehouse and explains the results in a **Streamlit** app.
 
 ## What you can do in the app
