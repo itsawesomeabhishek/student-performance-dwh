@@ -1,0 +1,63 @@
+name: student-performance-dwh
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hive}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env and set POSTGRES_PASSWORD}
+      POSTGRES_DB: metastore
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d metastore"]
+      interval: 5s
+      retries: 10
+
+  metastore:
+    build: ./infra/hive
+    image: student-performance-dwh/hive:4.0.1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVICE_NAME: metastore
+      DB_DRIVER: postgres
+      SERVICE_OPTS: >-
+        -Djavax.jdo.option.ConnectionDriverName=org.postgresql.Driver
+        -Djavax.jdo.option.ConnectionURL=jdbc:postgresql://postgres:5432/metastore
+        -Djavax.jdo.option.ConnectionUserName=${POSTGRES_USER:-hive}
+        -Djavax.jdo.option.ConnectionPassword=${POSTGRES_PASSWORD}
+    volumes:
+      - warehouse:/opt/hive/data/warehouse
+      - ./warehouse/landing:/data/landing:ro # external-table locations are resolved here too
+
+  hiveserver2:
+    image: student-performance-dwh/hive:4.0.1
+    depends_on:
+      - metastore
+    environment:
+      SERVICE_NAME: hiveserver2
+      IS_RESUME: "true" # schema is owned by the metastore service
+      # Tez runs in local mode inside this JVM, so the 10.6M-row VLE rollup needs more than the default 1G.
+      SERVICE_OPTS: -Xmx3g -Dhive.metastore.uris=thrift://metastore:9083
+      HIVESERVER2_PID_DIR: /run/hs2 # tmpfs: a stale pid file from the last run blocks restart
+    tmpfs:
+      - /run/hs2:mode=1777
+    ports:
+      - "127.0.0.1:10000:10000" # JDBC / PyHive
+      - "127.0.0.1:10002:10002" # HiveServer2 web UI
+    volumes:
+      - warehouse:/opt/hive/data/warehouse
+      - ./warehouse/landing:/data/landing:ro
+      - ./warehouse/hql:/opt/hql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "beeline -u jdbc:hive2://localhost:10000 -e 'SELECT 1' > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 30s
+      start_period: 60s
+      retries: 20
+
+volumes:
+  pgdata:
+  warehouse:

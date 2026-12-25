@@ -1,0 +1,10 @@
+check_name,observed,expected,passed
+student mart covers every enrolment,32593,32593,True
+course mart reconciles with enrolments,32593,32593,True
+KPI mart reconciles with enrolments,32593,32593,True
+scores outside 0-100,0,0,True
+enrolments without a student,0,0,True
+scores without an assessment,0,0,True
+scores loaded = staging rows,173912,173912,True
+enrolments loaded = staging rows,32593,32593,True
+VLE clicks reconcile with staging,39605099,39605099,True

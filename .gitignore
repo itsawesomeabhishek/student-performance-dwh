@@ -1,3 +1,4 @@
+.env
 .venv/
 __pycache__/
 *.pyc
@@ -5,14 +6,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
-# project-local Hive runtime state
-hive_local/metastore_db/
-hive_local/warehouse/
-hive_local/scratch/
-hive_local/scratch_local/
-hive_local/resources/
-hive_local/logs/
-hive_local/hiveserver2.pid
-hive_local/conf/hive-site.xml
-derby.log
 .claude/
+# the raw dataset (443 MB) is downloaded by warehouse/fetch_oulad.sh
+warehouse/landing/*
+!warehouse/landing/.gitkeep

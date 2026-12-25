@@ -1,5 +1,21 @@
 [server]
 headless = true
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#7A5CFF"
+backgroundColor = "#EDEDED"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#16130F"
+borderColor = "#16130F"
+baseRadius = "14px"
+font = "'Host Grotesk':https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700;800&display=swap"
+headingFont = "'Gasoek One':https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"

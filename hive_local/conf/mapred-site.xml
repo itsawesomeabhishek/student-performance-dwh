@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<!-- Project-local MapReduce config: run Hive jobs with the in-process local runner (no YARN). -->
-<configuration>
-  <property><name>mapreduce.framework.name</name><value>local</value></property>
-</configuration>

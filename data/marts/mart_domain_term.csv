@@ -1,0 +1,11 @@
+domain,term,enrolments,pass_rate,withdrawal_rate,avg_coursework,avg_engagement,at_risk
+STEM,2013B,2917,44.3,28.9,70.2,56.8,1492
+STEM,2013J,5273,48.0,30.3,71.7,51.1,2426
+STEM,2014B,5358,40.2,37.8,68.5,47.3,3085
+STEM,2014J,7854,45.9,36.7,72.7,48.8,4022
+STEM,ALL,21402,44.8,34.3,71.1,50.1,11025
+Social Sciences,2013B,1767,45.4,28.6,70.8,45.8,1005
+Social Sciences,2013J,3572,54.4,21.6,72.5,43.8,1934
+Social Sciences,2014B,2446,49.3,24.1,73.6,41.1,1445
+Social Sciences,2014J,3406,54.3,27.6,68.3,42.5,1733
+Social Sciences,ALL,11191,51.8,25.1,71.2,43.1,6117
